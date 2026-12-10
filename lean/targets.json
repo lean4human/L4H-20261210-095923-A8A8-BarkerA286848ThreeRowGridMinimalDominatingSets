@@ -31,11 +31,11 @@
         "locator": "OEIS A286848, FORMULA, first entry beginning “G.f.”, attributed to Colin Barker and dated 2 August 2017. The sequence name specifies the counted sets and OFFSET 1,1 starts the series at n = 1.",
         "path": "README.md",
         "prior_credit": "Andrew Howroyd authored OEIS A286848. Colin Barker proposed the rational generating function on 2 August 2017. TrureTuring’s D5.S3.Combinatorics.Graph.Domination.BarkerMinimalGridSeries.whole_identity at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the identity for all positive widths.",
-        "revision": "bb26ac4a3676d5d0a6952febb010960962d6f8c6",
-        "sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192"
+        "revision": "3c323f690dee17419494a2156643818a27c74d21",
+        "sha256": "c7b916ead2af9a2027f1da307d441885e5897e8e51f4e307c9570accb2c5ee77"
       },
       "state": "preparing",
-      "target_digest": "051f62ab8aa481c7da7c712c1ff1f38081a429ad40b661c5f5c2da9804b80687"
+      "target_digest": "51e734ed8229e41ebd71a3ed4fe588741223ddca70e0f29eefdb448e39de35a9"
     }
   }
 }
