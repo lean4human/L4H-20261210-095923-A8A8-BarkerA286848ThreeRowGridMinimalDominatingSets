@@ -12,8 +12,10 @@ def a286848Grid (n : ℕ) : SimpleGraph (a286848Vertex n) where
 
 /-- A dominating vertex subset is minimal under inclusion. -/
 def a286848MinimalDominating {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=
-  G.IsDominating (S : Set V) ∧
-    ∀ T : Finset V, T ⊂ S → ¬ G.IsDominating (T : Set V)
+  let dominates (U : Set V) : Prop :=
+    ∀ v : V, v ∈ U ∨ ∃ u ∈ U, G.Adj v u
+  dominates (S : Set V) ∧
+    ∀ T : Finset V, T ⊂ S → ¬ dominates (T : Set V)
 
 noncomputable def a286848MinimalSets (n : ℕ) : Finset (Finset (a286848Vertex n)) := by
   classical
