@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $G_n=P_3\\square P_n$, where $P_k$ is the path on $k$ vertices. The vertices are the labelled pairs in $\\{1,2,3\\}\\times\\{1,\\ldots,n\\}$, and two vertices are adjacent exactly when their Manhattan distance is one.",
+      "id": "ordinary-three-row-grid",
+      "lean_fragment": "abbrev a286848Vertex (n : ℕ) := Fin 3 × Fin n\n\n/-- Ordinary grid adjacency is Manhattan distance one. -/\ndef a286848Grid (n : ℕ) : SimpleGraph (a286848Vertex n) where\n  Adj u v := Nat.dist u.1.val v.1.val + Nat.dist u.2.val v.2.val = 1\n  symm := ⟨by intro u v h; simpa only [Nat.dist_comm] using h⟩\n  loopless := ⟨by intro v; simp⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S$ is dominating if every vertex belongs to $S$ or has a neighbor in $S$. It is inclusion-minimal if it is dominating and every proper subset of $S$ fails to dominate.",
+      "id": "closed-domination-and-inclusion-minimality",
+      "lean_fragment": "def a286848MinimalDominating {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  G.IsDominating (S : Set V) ∧\n    ∀ T : Finset V, T ⊂ S → ¬ G.IsDominating (T : Set V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count these subsets, counting each labelled subset once.",
+      "id": "labelled-subset-count",
+      "lean_fragment": "noncomputable def a286848MinimalSets (n : ℕ) : Finset (Finset (a286848Vertex n)) := by\n  classical\n  exact Finset.univ.filter (a286848MinimalDominating (a286848Grid n))\n\nnoncomputable def a286848Count (n : ℕ) : ℕ :=\n  (a286848MinimalSets n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following identity in the ring $\\mathbb{Q}[[x]]$ of formal power series.\n\n$$\\sum_{n\\ge 1} a(n)x^n=P(x)Q(x)^{-1}.$$",
+      "id": "formal-series-and-complete-identity",
+      "lean_fragment": "/-- The series counts the labelled subsets at each positive width and has zero coefficient at degree zero. -/\nnoncomputable def a286848ActualSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (a286848Count n : ℚ)\n\n/-- Barker's numerator, including its leading factor of x, in increasing degree order. -/\ndef a286848Numerator : Fin 49 → ℤ :=\n  ![0, 2, 3, -2, -1, 4, 10, -14, -32, -29,\n    -2, -21, -140, -140, 126, 80, 127, 143, 695, 401,\n    462, 582, -8, -490, -660, -721, -960, -714, -925, 25,\n    206, 255, 494, 155, 443, -118, 80, -71, -172, 78,\n    -105, 79, 7, -28, 33, -7, -4, 3, -1]\n\n/-- Barker's denominator in increasing degree order. -/\ndef a286848Denominator : Fin 49 → ℤ :=\n  ![1, -2, -2, -4, 8, -2, -2, -23, 14, 31,\n    31, -45, 50, 83, 122, -141, -54, -105, 36, -85,\n    -275, -222, 63, 90, -140, 253, 399, 234, 190, -87,\n    59, -219, -222, -189, -270, 152, 56, 123, 158, -41,\n    75, -62, -12, 21, -30, 7, 4, -3, 1]\n\ndef a286848P : PowerSeries ℚ := PowerSeries.mk fun n =>\n  if h : n < 49 then (a286848Numerator ⟨n, h⟩ : ℚ) else 0\n\nnoncomputable def a286848Q : PowerSeries ℚ :=\n  ∑ j : Fin 49, PowerSeries.C (a286848Denominator j : ℚ) * PowerSeries.X ^ j.val\n\ndef wishpool_target_prop : Prop :=\n  a286848ActualSeries = a286848P * a286848Q⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nP(x) &= x\\bigl(2 + 3x - 2x^{2} - x^{3} + 4x^{4} \\\\\n &\\quad {}+ 10x^{5} - 14x^{6} - 32x^{7} - 29x^{8} - 2x^{9} \\\\\n &\\quad {}- 21x^{10} - 140x^{11} - 140x^{12} + 126x^{13} + 80x^{14} \\\\\n &\\quad {}+ 127x^{15} + 143x^{16} + 695x^{17} + 401x^{18} + 462x^{19} \\\\\n &\\quad {}+ 582x^{20} - 8x^{21} - 490x^{22} - 660x^{23} - 721x^{24} \\\\\n &\\quad {}- 960x^{25} - 714x^{26} - 925x^{27} + 25x^{28} + 206x^{29} \\\\\n &\\quad {}+ 255x^{30} + 494x^{31} + 155x^{32} + 443x^{33} - 118x^{34} \\\\\n &\\quad {}+ 80x^{35} - 71x^{36} - 172x^{37} + 78x^{38} - 105x^{39} \\\\\n &\\quad {}+ 79x^{40} + 7x^{41} - 28x^{42} + 33x^{43} - 7x^{44} \\\\\n &\\quad {}- 4x^{45} + 3x^{46} - x^{47}\\bigr).\n\\end{aligned}\n$$",
+      "id": "numerator-all-coefficients",
+      "lean_fragment": "/-- Barker's numerator, including its leading factor of x, in increasing degree order. -/\ndef a286848Numerator : Fin 49 → ℤ :=\n  ![0, 2, 3, -2, -1, 4, 10, -14, -32, -29,\n    -2, -21, -140, -140, 126, 80, 127, 143, 695, 401,\n    462, 582, -8, -490, -660, -721, -960, -714, -925, 25,\n    206, 255, 494, 155, 443, -118, 80, -71, -172, 78,\n    -105, 79, 7, -28, 33, -7, -4, 3, -1]\n\n/-- Barker's denominator in increasing degree order. -/\ndef a286848Denominator : Fin 49 → ℤ :=\n  ![1, -2, -2, -4, 8, -2, -2, -23, 14, 31,\n    31, -45, 50, 83, 122, -141, -54, -105, 36, -85,\n    -275, -222, 63, 90, -140, 253, 399, 234, 190, -87,\n    59, -219, -222, -189, -270, 152, 56, 123, 158, -41,\n    75, -62, -12, 21, -30, 7, 4, -3, 1]\n\ndef a286848P : PowerSeries ℚ := PowerSeries.mk fun n =>\n  if h : n < 49 then (a286848Numerator ⟨n, h⟩ : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nQ(x) &= 1 - 2x - 2x^{2} - 4x^{3} + 8x^{4} \\\\\n &\\quad {}- 2x^{5} - 2x^{6} - 23x^{7} + 14x^{8} + 31x^{9} \\\\\n &\\quad {}+ 31x^{10} - 45x^{11} + 50x^{12} + 83x^{13} + 122x^{14} \\\\\n &\\quad {}- 141x^{15} - 54x^{16} - 105x^{17} + 36x^{18} - 85x^{19} \\\\\n &\\quad {}- 275x^{20} - 222x^{21} + 63x^{22} + 90x^{23} - 140x^{24} \\\\\n &\\quad {}+ 253x^{25} + 399x^{26} + 234x^{27} + 190x^{28} - 87x^{29} \\\\\n &\\quad {}+ 59x^{30} - 219x^{31} - 222x^{32} - 189x^{33} - 270x^{34} \\\\\n &\\quad {}+ 152x^{35} + 56x^{36} + 123x^{37} + 158x^{38} - 41x^{39} \\\\\n &\\quad {}+ 75x^{40} - 62x^{41} - 12x^{42} + 21x^{43} - 30x^{44} \\\\\n &\\quad {}+ 7x^{45} + 4x^{46} - 3x^{47} + x^{48}.\n\\end{aligned}\n$$",
+      "id": "denominator-all-coefficients-and-unit",
+      "lean_fragment": "/-- Barker's denominator in increasing degree order. -/\ndef a286848Denominator : Fin 49 → ℤ :=\n  ![1, -2, -2, -4, 8, -2, -2, -23, 14, 31,\n    31, -45, 50, 83, 122, -141, -54, -105, 36, -85,\n    -275, -222, 63, 90, -140, 253, 399, 234, 190, -87,\n    59, -219, -222, -189, -270, 152, 56, 123, 158, -41,\n    75, -62, -12, 21, -30, 7, 4, -3, 1]\n\ndef a286848P : PowerSeries ℚ := PowerSeries.mk fun n =>\n  if h : n < 49 then (a286848Numerator ⟨n, h⟩ : ℚ) else 0\n\nnoncomputable def a286848Q : PowerSeries ℚ :=\n  ∑ j : Fin 49, PowerSeries.C (a286848Denominator j : ℚ) * PowerSeries.X ^ j.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb26ac4a3676d5d0a6952febb010960962d6f8c6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the entire rational formal power series identity using actual labelled subsets and every signed coefficient of both source polynomials.",
+      "credit": "Andrew Howroyd authored OEIS A286848. Colin Barker proposed its first generating-function formula on 2 August 2017. The fixed TrureTuring declaration whole_identity gives the formal proof.",
+      "motivation": "A formula for the generating series determines the number of inclusion-minimal dominating vertex subsets at every positive width of the ordinary three-row grid.",
+      "statement": "Prove the following identity in the ring $\\mathbb{Q}[[x]]$ of formal power series.\n\n$$\\sum_{n\\ge 1} a(n)x^n=P(x)Q(x)^{-1}.$$\n\nThe inverse is taken in $\\mathbb{Q}[[x]]$, where $Q(0)=1$ makes it well defined. The polynomials are\n\n$$\n\\begin{aligned}\nP(x) &= x\\bigl(2 + 3x - 2x^{2} - x^{3} + 4x^{4} \\\\\n &\\quad {}+ 10x^{5} - 14x^{6} - 32x^{7} - 29x^{8} - 2x^{9} \\\\\n &\\quad {}- 21x^{10} - 140x^{11} - 140x^{12} + 126x^{13} + 80x^{14} \\\\\n &\\quad {}+ 127x^{15} + 143x^{16} + 695x^{17} + 401x^{18} + 462x^{19} \\\\\n &\\quad {}+ 582x^{20} - 8x^{21} - 490x^{22} - 660x^{23} - 721x^{24} \\\\\n &\\quad {}- 960x^{25} - 714x^{26} - 925x^{27} + 25x^{28} + 206x^{29} \\\\\n &\\quad {}+ 255x^{30} + 494x^{31} + 155x^{32} + 443x^{33} - 118x^{34} \\\\\n &\\quad {}+ 80x^{35} - 71x^{36} - 172x^{37} + 78x^{38} - 105x^{39} \\\\\n &\\quad {}+ 79x^{40} + 7x^{41} - 28x^{42} + 33x^{43} - 7x^{44} \\\\\n &\\quad {}- 4x^{45} + 3x^{46} - x^{47}\\bigr).\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\nQ(x) &= 1 - 2x - 2x^{2} - 4x^{3} + 8x^{4} \\\\\n &\\quad {}- 2x^{5} - 2x^{6} - 23x^{7} + 14x^{8} + 31x^{9} \\\\\n &\\quad {}+ 31x^{10} - 45x^{11} + 50x^{12} + 83x^{13} + 122x^{14} \\\\\n &\\quad {}- 141x^{15} - 54x^{16} - 105x^{17} + 36x^{18} - 85x^{19} \\\\\n &\\quad {}- 275x^{20} - 222x^{21} + 63x^{22} + 90x^{23} - 140x^{24} \\\\\n &\\quad {}+ 253x^{25} + 399x^{26} + 234x^{27} + 190x^{28} - 87x^{29} \\\\\n &\\quad {}+ 59x^{30} - 219x^{31} - 222x^{32} - 189x^{33} - 270x^{34} \\\\\n &\\quad {}+ 152x^{35} + 56x^{36} + 123x^{37} + 158x^{38} - 41x^{39} \\\\\n &\\quad {}+ 75x^{40} - 62x^{41} - 12x^{42} + 21x^{43} - 30x^{44} \\\\\n &\\quad {}+ 7x^{45} + 4x^{46} - 3x^{47} + x^{48}.\n\\end{aligned}\n$$",
+      "title": "Barker’s generating-function conjecture for minimal dominating sets in three-row grids"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题直接计数实际顶点子集，采用原文两个多项式的全部系数，在有理形式幂级数环中表达完整恒等式。",
+      "credit": "Andrew Howroyd 创建 OEIS A286848，Colin Barker 于 2017 年 8 月 2 日提出 FORMULA 栏的第一条生成函数猜想，TrureTuring 的固定声明 whole_identity 给出形式证明。",
+      "motivation": "三行普通网格图的有理生成函数可以统一确定每个正整数列数下带标号的极小支配集个数。",
+      "statement": "证明下列等式在形式幂级数环 $\\mathbb{Q}[[x]]$ 中成立。\n\n$$\\sum_{n\\ge 1} a(n)x^n=P(x)Q(x)^{-1}.$$\n\n下列多项式满足 $Q(0)=1$，因此 $Q(x)$ 在 $\\mathbb{Q}[[x]]$ 中可逆。\n\n$$\n\\begin{aligned}\nP(x) &= x\\bigl(2 + 3x - 2x^{2} - x^{3} + 4x^{4} \\\\\n &\\quad {}+ 10x^{5} - 14x^{6} - 32x^{7} - 29x^{8} - 2x^{9} \\\\\n &\\quad {}- 21x^{10} - 140x^{11} - 140x^{12} + 126x^{13} + 80x^{14} \\\\\n &\\quad {}+ 127x^{15} + 143x^{16} + 695x^{17} + 401x^{18} + 462x^{19} \\\\\n &\\quad {}+ 582x^{20} - 8x^{21} - 490x^{22} - 660x^{23} - 721x^{24} \\\\\n &\\quad {}- 960x^{25} - 714x^{26} - 925x^{27} + 25x^{28} + 206x^{29} \\\\\n &\\quad {}+ 255x^{30} + 494x^{31} + 155x^{32} + 443x^{33} - 118x^{34} \\\\\n &\\quad {}+ 80x^{35} - 71x^{36} - 172x^{37} + 78x^{38} - 105x^{39} \\\\\n &\\quad {}+ 79x^{40} + 7x^{41} - 28x^{42} + 33x^{43} - 7x^{44} \\\\\n &\\quad {}- 4x^{45} + 3x^{46} - x^{47}\\bigr).\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\nQ(x) &= 1 - 2x - 2x^{2} - 4x^{3} + 8x^{4} \\\\\n &\\quad {}- 2x^{5} - 2x^{6} - 23x^{7} + 14x^{8} + 31x^{9} \\\\\n &\\quad {}+ 31x^{10} - 45x^{11} + 50x^{12} + 83x^{13} + 122x^{14} \\\\\n &\\quad {}- 141x^{15} - 54x^{16} - 105x^{17} + 36x^{18} - 85x^{19} \\\\\n &\\quad {}- 275x^{20} - 222x^{21} + 63x^{22} + 90x^{23} - 140x^{24} \\\\\n &\\quad {}+ 253x^{25} + 399x^{26} + 234x^{27} + 190x^{28} - 87x^{29} \\\\\n &\\quad {}+ 59x^{30} - 219x^{31} - 222x^{32} - 189x^{33} - 270x^{34} \\\\\n &\\quad {}+ 152x^{35} + 56x^{36} + 123x^{37} + 158x^{38} - 41x^{39} \\\\\n &\\quad {}+ 75x^{40} - 62x^{41} - 12x^{42} + 21x^{43} - 30x^{44} \\\\\n &\\quad {}+ 7x^{45} + 4x^{46} - 3x^{47} + x^{48}.\n\\end{aligned}\n$$",
+      "title": "巴克关于三行网格图极小支配集的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095923-A8A8-BarkerA286848ThreeRowGridMinimalDominatingSets",
+  "review_scope": {
+    "boundary_cases": "Width one is the path on three vertices. Degree zero is explicitly zero in the series, the numerator also has constant term zero and Q has constant term one. Both polynomials have degree 48.",
+    "correspondence": {
+      "conclusion": "The complete generating series of actual counts equals Barker’s numerator times the formal inverse of his denominator over the rationals.",
+      "correspondence": "The two decoded translations give the same graph, subset predicate and formal equation. The frozen README anchors these obligations, and each signed polynomial coefficient and its degree agrees with the frozen Lean target.",
+      "definitions": "The grid uses labelled row and column coordinates and Manhattan distance one. Closed domination and exclusion of every proper dominating subset determine the finite family to be counted.",
+      "hypotheses": "Every width is a positive integer in the sequence. The graph is the ordinary Cartesian product of two paths, and the displayed denominator has constant coefficient one by definition.",
+      "reviewer": "site-review-M78Q1gx2u7dUxU6gY17r-zHPKjSLqa5UE13JosWgsWo",
+      "scope": "This registers the conjecture in the first FORMULA entry for height three and every positive width. The degree-at-least-49 recurrence in the following entry follows by coefficient extraction.",
+      "source_statement": "OEIS A286848 gives the grid count in its sequence name, starts at width one by OFFSET 1,1 and presents Barker’s conjectured generating function in the first FORMULA entry."
+    },
+    "dependencies": "The target uses Mathlib graph, finite subset and formal-series definitions. Both polynomials are specified by literal coefficients. The prior formal solution belongs to the fixed TrureTuring revision.",
+    "domains": "Ordered labels lie in Fin 3 × Fin n after shifting the labels down by one. Counts are natural numbers, polynomial coefficients are integers and the identity is over rational formal power series.",
+    "nonvacuity": "The width-one grid has two inclusion-minimal dominating subsets, the middle singleton and the endpoint pair. The first positive coefficient therefore tests a concrete count.",
+    "preparer": "site-publication-bb26ac4a3676d5d0a6952febb010960962d6f8c6",
+    "reviewer": "site-review-M78Q1gx2u7dUxU6gY17r-zHPKjSLqa5UE13JosWgsWo",
+    "source_sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192",
+    "target_digest": "051f62ab8aa481c7da7c712c1ff1f38081a429ad40b661c5f5c2da9804b80687"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A286848, FORMULA, first entry beginning “G.f.”, attributed to Colin Barker and dated 2 August 2017. The sequence name specifies the counted sets and OFFSET 1,1 starts the series at n = 1.",
+    "path": "README.md",
+    "prior_credit": "Andrew Howroyd authored OEIS A286848. Colin Barker proposed the rational generating function on 2 August 2017. TrureTuring’s D5.S3.Combinatorics.Graph.Domination.BarkerMinimalGridSeries.whole_identity at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the identity for all positive widths.",
+    "revision": "bb26ac4a3676d5d0a6952febb010960962d6f8c6",
+    "sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192"
+  },
+  "source_digest": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192",
+  "sources": {
+    "README.md": {
+      "sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev a286848Vertex (n : ℕ) := Fin 3 × Fin n\n\n/-- Ordinary grid adjacency is Manhattan distance one. -/\ndef a286848Grid (n : ℕ) : SimpleGraph (a286848Vertex n) where\n  Adj u v := Nat.dist u.1.val v.1.val + Nat.dist u.2.val v.2.val = 1\n  symm := ⟨by intro u v h; simpa only [Nat.dist_comm] using h⟩\n  loopless := ⟨by intro v; simp⟩\n\n/-- A dominating vertex subset is minimal under inclusion. -/\ndef a286848MinimalDominating {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  G.IsDominating (S : Set V) ∧\n    ∀ T : Finset V, T ⊂ S → ¬ G.IsDominating (T : Set V)\n\nnoncomputable def a286848MinimalSets (n : ℕ) : Finset (Finset (a286848Vertex n)) := by\n  classical\n  exact Finset.univ.filter (a286848MinimalDominating (a286848Grid n))\n\nnoncomputable def a286848Count (n : ℕ) : ℕ :=\n  (a286848MinimalSets n).card\n\n/-- The series counts the labelled subsets at each positive width and has zero coefficient at degree zero. -/\nnoncomputable def a286848ActualSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (a286848Count n : ℚ)\n\n/-- Barker's numerator, including its leading factor of x, in increasing degree order. -/\ndef a286848Numerator : Fin 49 → ℤ :=\n  ![0, 2, 3, -2, -1, 4, 10, -14, -32, -29,\n    -2, -21, -140, -140, 126, 80, 127, 143, 695, 401,\n    462, 582, -8, -490, -660, -721, -960, -714, -925, 25,\n    206, 255, 494, 155, 443, -118, 80, -71, -172, 78,\n    -105, 79, 7, -28, 33, -7, -4, 3, -1]\n\n/-- Barker's denominator in increasing degree order. -/\ndef a286848Denominator : Fin 49 → ℤ :=\n  ![1, -2, -2, -4, 8, -2, -2, -23, 14, 31,\n    31, -45, 50, 83, 122, -141, -54, -105, 36, -85,\n    -275, -222, 63, 90, -140, 253, 399, 234, 190, -87,\n    59, -219, -222, -189, -270, 152, 56, 123, 158, -41,\n    75, -62, -12, 21, -30, 7, 4, -3, 1]\n\ndef a286848P : PowerSeries ℚ := PowerSeries.mk fun n =>\n  if h : n < 49 then (a286848Numerator ⟨n, h⟩ : ℚ) else 0\n\nnoncomputable def a286848Q : PowerSeries ℚ :=\n  ∑ j : Fin 49, PowerSeries.C (a286848Denominator j : ℚ) * PowerSeries.X ^ j.val\n\ndef wishpool_target_prop : Prop :=\n  a286848ActualSeries = a286848P * a286848Q⁻¹\n",
+    "state": "preparing",
+    "target_digest": "051f62ab8aa481c7da7c712c1ff1f38081a429ad40b661c5f5c2da9804b80687"
+  },
+  "target_id": "proposition"
+}

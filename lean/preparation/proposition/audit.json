@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one the column coordinate is constant and the grid is the three-vertex path. At each open end, the finite coordinate ranges exclude edges that would wrap to the opposite end.",
+      "clause": "ordinary-three-row-grid",
+      "conclusion": "The resulting ordinary simple graph is isomorphic by a coordinatewise label shift to the Cartesian product P₃ □ Pₙ in the OEIS sequence name and both statement languages.",
+      "definitions": "Fin 3 × Fin n enumerates the row and column labels shifted down by one. The sum of the two Nat.dist values is the Manhattan distance between the corresponding labelled pairs.",
+      "dependencies": "The graph translation uses Mathlib SimpleGraph, finite coordinate types, and natural-number distance. The vertices and edges are fixed independently of the conjectured coefficients.",
+      "hypotheses": "A positive width and the two finite path factors give the graph. The distance-one condition gives exactly one coordinate step along a path edge while the other coordinate stays fixed.",
+      "nonvacuity": "For every positive width each row has a vertex and the graph has 3n vertices. In particular width one gives an actual graph and an actual coefficient obligation.",
+      "quantifiers": "The width ranges over every positive integer, so coefficients in all positive natural degrees are included. For a fixed width, adjacency is defined for every ordered pair of grid vertices.",
+      "scope_and_credit": "OEIS A286848 names the ordinary three-row grid. The coordinate convention makes that graph explicit for Barker’s generating-function conjecture and preserves the sequence authored by Howroyd.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset fails to dominate a positive-width grid. For a singleton candidate, its only proper subset is empty and its own domination is still required by the first conjunct.",
+      "clause": "closed-domination-and-inclusion-minimality",
+      "conclusion": "The predicate holds exactly for dominating subsets whose every proper subset fails to dominate, as defined by the frozen manuscript and both translations.",
+      "definitions": "SimpleGraph.IsDominating on the set coercion is closed domination. The conjunction with the strict Finset subset implication expresses inclusion-minimal domination.",
+      "dependencies": "The proper-subset test uses Mathlib Finset strict inclusion and the same graph domination predicate throughout. Its result is independent of all coefficients of P and Q.",
+      "hypotheses": "The first conjunct requires the candidate to dominate. In the second conjunct a candidate test subset is considered exactly when it is a proper subset of the original one.",
+      "nonvacuity": "At width one the middle vertex alone dominates the three-vertex path, and deleting it leaves the empty set, which fails to dominate. Thus the predicate can hold on an actual candidate.",
+      "quantifiers": "For every candidate vertex subset the domination test applies to every vertex. The minimality test then ranges over every finite strict subset of the candidate.",
+      "scope_and_credit": "The predicate supplies the meaning of minimal dominating sets in the OEIS title. It captures inclusion minimality for the graph in Barker’s conjecture and the sequence by Howroyd.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The enumeration also defines a raw count at width zero. The actual series explicitly assigns degree zero coefficient zero, consistent with the OEIS positive offset.",
+      "clause": "labelled-subset-count",
+      "conclusion": "The cardinality is the number of distinct labelled vertex subsets meeting the predicate. The use of a finite set counts each such subset once.",
+      "definitions": "Finset.univ at type Finset of vertices enumerates each possible vertex subset. Filtering it and taking its cardinality gives the natural-number count a(n).",
+      "dependencies": "The count depends on the grid and its minimal-domination predicate through Finset.univ.filter and Finset.card. It is defined without reference to the conjectured rational expression.",
+      "hypotheses": "The enumeration uses the finite graph fixed by the width. The filter requires the two conjuncts of inclusion-minimal domination for each retained subset.",
+      "nonvacuity": "At width one the middle singleton and the pair of endpoints both meet the filter. They contribute two distinct labelled subsets, in agreement with the first OEIS term.",
+      "quantifiers": "For each width the outer finite set enumerates all finite subsets of the labelled vertex set, and the filter tests each candidate with the specified minimal-domination predicate.",
+      "scope_and_credit": "This is the actual subset count described by Howroyd’s sequence name. Barker’s formula is a claim about the generating series of these counts, including every positive width.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset is 1,1. Degree zero is zero on the left by construction and on the right because P has a leading factor of x and Q has constant term one.",
+      "clause": "formal-series-and-complete-identity",
+      "conclusion": "wishpool_target_prop asserts the entire rational formal series identity in the same orientation as the manuscript. The right side is a single fixed rational expression.",
+      "definitions": "PowerSeries.mk converts the positive natural counts to rational coefficients. The right-hand side multiplies the numerator by the formal power-series inverse of the denominator.",
+      "dependencies": "The target depends on the actual count definition, both finite coefficient vectors and Mathlib formal-series operations. TrureTuring’s theorem is proof evidence and is absent from the target imports.",
+      "hypotheses": "The coefficient ring is ℚ and the denominator has constant coefficient one by its literal definition, so its inverse exists in the same ring. The target is an unconditional proposition.",
+      "nonvacuity": "The identity constrains actual positive-width counts. At degree one the specified numerator and unit denominator give coefficient two, which corresponds to the three-vertex path.",
+      "quantifiers": "Formal series equality entails equality of the coefficient at every natural degree. Every positive degree uses its actual width count, and degree zero is explicitly set to zero.",
+      "scope_and_credit": "OEIS FORMULA first entry attributes the conjectured rational function to Colin Barker on 2 August 2017. The upstream whole_identity is a separate formal proof in the positive direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has constant term zero, coefficient two at degree one, coefficient minus one at degree 48, and zero coefficients above degree 48.",
+      "clause": "numerator-all-coefficients",
+      "conclusion": "Each of the 49 degree slots agrees with the OEIS formula, the frozen README and both translations. The target uses the complete literal numerator polynomial.",
+      "definitions": "a286848Numerator is the integer coefficient vector in increasing degree order, including its zero constant term. a286848P inserts these coefficients into a rational formal series.",
+      "dependencies": "The coefficient vector is over the integers, and coefficients enter the series by cast into ℚ. PowerSeries.mk sets every coefficient of degree at least 49 to zero by the explicit branch.",
+      "hypotheses": "The explicit outside factor x in Barker’s OEIS expression and in the manuscript applies to the whole parenthesized polynomial. Its shifts are built into the Lean coefficient indices.",
+      "nonvacuity": "The nonzero linear and degree-48 terms certify that the numerator is nonzero and that the displayed degree bound is attained by the specified polynomial.",
+      "quantifiers": "The inner polynomial specifies every degree from zero through 47. Multiplying by x shifts these to degrees one through 48, and the target prescribes zero at all other degrees.",
+      "scope_and_credit": "This is the full numerator of Barker’s FORMULA entry. The upstream Series.numerator uses the same ordered coefficients and the same initial zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero only the monomial indexed by zero contributes. The monomial at degree 48 has coefficient one, and every coefficient above that degree vanishes.",
+      "clause": "denominator-all-coefficients-and-unit",
+      "conclusion": "All 49 coefficient slots coincide with the OEIS denominator and both decoded language versions. The fixed denominator in the conclusion is the whole polynomial displayed in the manuscript.",
+      "definitions": "a286848Denominator gives the integer list in increasing degree order. a286848Q sums the corresponding rational coefficient monomials in the formal series ring.",
+      "dependencies": "PowerSeries.C carries rational constants into the formal series ring, and PowerSeries.X supplies the variable. The inverse uses the constant coefficient and the field structure of ℚ.",
+      "hypotheses": "The constant coefficient is the first vector entry, one. In ℚ[[x]] this constant coefficient is a unit, which supplies the required formal inverse.",
+      "nonvacuity": "The polynomial has constant term one and top coefficient one, so it is nonzero and is a unit as a formal series. The inverse in the target is well defined.",
+      "quantifiers": "The manuscript lists the coefficients at degrees zero through 48. The finite sum enumerates each of those degrees once and vanishes above that range.",
+      "scope_and_credit": "Barker supplied this denominator in the first FORMULA entry. In the following OEIS entry Weisstein lists the 48 negatives of its nonconstant coefficients as recurrence weights.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3ecde0eab25a56d15ccef8001f41a89e4d2ecb6e9f93d717b70e04836c154a6",
+  "repository": "lean4human/L4H-20261210-095923-A8A8-BarkerA286848ThreeRowGridMinimalDominatingSets",
+  "reviewer_operation": "site-review-M78Q1gx2u7dUxU6gY17r-zHPKjSLqa5UE13JosWgsWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire OEIS conjecture follows the sequence name, the positive offset and the first FORMULA entry. The six clauses account for the labelled open grid, the subset predicate, the count, the all-degree formal equality and both complete coefficient lists. The constant term of Q guarantees the inverse. For degrees at least 49, all 48 weights in the second FORMULA entry agree with the negatives of the nonconstant coefficients of Q and the numerator contribution is zero. That recurrence is a consequence of the selected identity.",
+  "source_digest": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192",
+  "target_id": "proposition"
+}
