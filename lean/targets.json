@@ -24,6 +24,30 @@
           "value": "该有理式确定了每个正整数列数下的极小支配集个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Width one is the path on three vertices. Degree zero is explicitly zero in the series, the numerator also has constant term zero and Q has constant term one. Both polynomials have degree 48.",
+        "correspondence": {
+          "conclusion": "The complete generating series of actual counts equals Barker’s numerator times the formal inverse of his denominator over the rationals.",
+          "correspondence": "The two decoded translations give the same graph, subset predicate and formal equation. The frozen README anchors these obligations, and each signed polynomial coefficient and its degree agrees with the frozen Lean target.",
+          "definitions": "The grid uses labelled row and column coordinates and Manhattan distance one. Closed domination and exclusion of every proper dominating subset determine the finite family to be counted.",
+          "hypotheses": "Every width is a positive integer in the sequence. The graph is the ordinary Cartesian product of two paths, and the displayed denominator has constant coefficient one by definition.",
+          "reviewer": "site-review-M78Q1gx2u7dUxU6gY17r-zHPKjSLqa5UE13JosWgsWo",
+          "scope": "This registers the conjecture in the first FORMULA entry for height three and every positive width. The degree-at-least-49 recurrence in the following entry follows by coefficient extraction.",
+          "source_statement": "OEIS A286848 gives the grid count in its sequence name, starts at width one by OFFSET 1,1 and presents Barker’s conjectured generating function in the first FORMULA entry."
+        },
+        "dependencies": "The target uses Mathlib graph, finite subset and formal-series definitions. Both polynomials are specified by literal coefficients. The prior formal solution belongs to the fixed TrureTuring revision.",
+        "domains": "Ordered labels lie in Fin 3 × Fin n after shifting the labels down by one. Counts are natural numbers, polynomial coefficients are integers and the identity is over rational formal power series.",
+        "evidence": {
+          "audit_sha256": "1158934a07d5f62f3d21b74658879ca8c58c22ec055c5d72cab0e8e9f154acb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3ecde0eab25a56d15ccef8001f41a89e4d2ecb6e9f93d717b70e04836c154a6"
+        },
+        "nonvacuity": "The width-one grid has two inclusion-minimal dominating subsets, the middle singleton and the endpoint pair. The first positive coefficient therefore tests a concrete count.",
+        "preparer": "site-publication-bb26ac4a3676d5d0a6952febb010960962d6f8c6",
+        "reviewer": "site-review-M78Q1gx2u7dUxU6gY17r-zHPKjSLqa5UE13JosWgsWo",
+        "source_sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192",
+        "target_digest": "051f62ab8aa481c7da7c712c1ff1f38081a429ad40b661c5f5c2da9804b80687"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "bb26ac4a3676d5d0a6952febb010960962d6f8c6",
         "sha256": "201e53ab5cbd44f1ad2719cc5cde890a21d2779ee73168f2b66c6363d0375192"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "051f62ab8aa481c7da7c712c1ff1f38081a429ad40b661c5f5c2da9804b80687"
     }
   }
