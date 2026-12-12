@@ -24,6 +24,30 @@
           "value": "该有理式确定了每个正整数列数下的极小支配集个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Width one is the three-vertex path and contributes two. The series constant is zero. Both literal polynomials have degree forty-eight.",
+        "correspondence": {
+          "conclusion": "The positive-width counting series equals the exact numerator times the formal inverse of the exact denominator over the rationals.",
+          "correspondence": "The grid and predicate implement the title, the zero constant coefficient enforces the offset, and the vectors retain both literal polynomials.",
+          "definitions": "The grid is the Cartesian product of two paths. Closed domination allows self-membership and minimality is by inclusion.",
+          "hypotheses": "The row count is three, the column count varies over positive integers, and the literal denominator has constant coefficient one.",
+          "reviewer": "site-review-4PVB_zK9isfudf0cLhhi_DA1f8lA6XlJuJkdmcrG8kI",
+          "scope": "The target covers the complete first FORMULA conjecture. The separately attributed recurrence is a consequence at indices whose subtractions stay positive.",
+          "source_statement": "The OEIS A286848 title, offset and first FORMULA entry together specify Barker’s complete generating function for positive widths."
+        },
+        "dependencies": "The statement uses finite subset enumeration, simple graph adjacency, and rational formal power series. The proof can cite the pinned Trureturing theorem.",
+        "domains": "The vertices are labelled row and column pairs, widths are positive integers, and the identity lies in the ring of rational formal power series.",
+        "evidence": {
+          "audit_sha256": "7a2bef0f02507922b488cee3073ae22f90acdaa54f33def60b7953b35e892024",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9be669cc2de712d377e4b7f1aecdd3c8ba68b61fa25ffb37e6457fd3c61d678a"
+        },
+        "nonvacuity": "The subset count is independent of the polynomials. The first count is two, the numerator has a nonzero linear term, and the denominator is a unit.",
+        "preparer": "site-publication-3c323f690dee17419494a2156643818a27c74d21",
+        "reviewer": "site-review-4PVB_zK9isfudf0cLhhi_DA1f8lA6XlJuJkdmcrG8kI",
+        "source_sha256": "c7b916ead2af9a2027f1da307d441885e5897e8e51f4e307c9570accb2c5ee77",
+        "target_digest": "51e734ed8229e41ebd71a3ed4fe588741223ddca70e0f29eefdb448e39de35a9"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "3c323f690dee17419494a2156643818a27c74d21",
         "sha256": "c7b916ead2af9a2027f1da307d441885e5897e8e51f4e307c9570accb2c5ee77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51e734ed8229e41ebd71a3ed4fe588741223ddca70e0f29eefdb448e39de35a9"
     }
   }

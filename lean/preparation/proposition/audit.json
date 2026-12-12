@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one the column coordinate is constant, leaving the three-vertex path with its two edges.",
+      "clause": "grid",
+      "conclusion": "An edge changes exactly one path coordinate by one. The coordinate ranges give open ends without wraparound.",
+      "definitions": "The product of Fin 3 and Fin n represents the row and column labels shifted down by one. Their summed distances give precisely the ordinary grid edges.",
+      "dependencies": "Only the finite index types, natural distance and simple graph structure are needed to form the grid.",
+      "hypotheses": "Three rows are fixed. The first component of the OEIS offset makes one column the first allowed width.",
+      "nonvacuity": "Every allowed width gives three times that many labelled vertices, including a nonempty graph at the starting index.",
+      "quantifiers": "Widths range over all positive integers. The adjacency definition applies to every pair of vertices.",
+      "scope_and_credit": "The sequence title specifies the grid family. Howroyd authored the entry and Barker conjectured its generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the width-one path the middle singleton and the pair of endpoints are both minimal dominating subsets.",
+      "clause": "minimality",
+      "conclusion": "A subset qualifies precisely when it dominates the graph and all its proper subsets fail domination.",
+      "definitions": "The local predicate expands closed domination into membership or adjacency to a selected vertex. Its second conjunct forbids proper dominating subfinsets.",
+      "dependencies": "The predicate uses the grid adjacency and the proper subset relation. The upstream predicate unfolds to the same disjunction and existential.",
+      "hypotheses": "The candidate and all its proper subsets are subsets of the finite vertex set. Each has a finset representation.",
+      "nonvacuity": "The width-one witnesses have two different cardinalities, illustrating that the predicate counts inclusion-minimal subsets of varying sizes.",
+      "quantifiers": "Domination ranges over all vertices, and each vertex outside the subset requires a selected neighbor. Minimality ranges over every proper subset.",
+      "scope_and_credit": "Minimal dominating sets are the counted objects in the sequence title. The upstream proof uses the same closed domination condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient zero by the definition of the series. The width-one path contributes two, as in the source sequence.",
+      "clause": "positive-width-counts",
+      "conclusion": "Each labelled inclusion-minimal dominating subset contributes once to the natural count, which becomes a rational coefficient.",
+      "definitions": "Finset.univ enumerates the vertex finsets, its filter keeps the qualifying subsets, and card counts each one once.",
+      "dependencies": "The coefficient function uses finite subset enumeration and the graph predicate before constructing the rational series.",
+      "hypotheses": "The graph is finite for every natural width and the source offset sets the start of the series at one.",
+      "nonvacuity": "The first source term is two, and the qualifying family is determined by the graph before any polynomial is introduced.",
+      "quantifiers": "Every positive width contributes one coefficient, obtained by counting all qualifying finite subsets at that width.",
+      "scope_and_credit": "Howroyd’s sequence title and offset determine the count and its first index. Barker’s identity covers all these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is zero, the coefficient in degree one is two, and the top term has coefficient minus one.",
+      "clause": "numerator",
+      "conclusion": "Every one of the forty-nine coefficients matches the source in increasing degree order.",
+      "definitions": "The source factor of the variable shifts the coefficients in the parentheses by one degree. The Lean vector starts with zero accordingly.",
+      "dependencies": "This coefficient vector supplies a286848P, which takes zero at every degree beyond forty-eight.",
+      "hypotheses": "The numerator is fixed independent of the width, and its integer coefficients are viewed in the rational field.",
+      "nonvacuity": "The linear coefficient is two, so the numerator has a nonzero term at the first counted degree.",
+      "quantifiers": "The literal numerator specifies every coefficient, with support contained in degrees one through forty-eight.",
+      "scope_and_credit": "All coefficients of this numerator come from the first FORMULA entry credited to Colin Barker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Its constant coefficient and the degree-forty-eight coefficient are both one.",
+      "clause": "denominator",
+      "conclusion": "The forty-nine denominator entries agree with the source, including the initial and final positive terms.",
+      "definitions": "The target makes a finite sum of scalar multiples of powers of the formal variable from the given coefficient vector.",
+      "dependencies": "The literal vector feeds the finite monomial sum. Its inverse uses the Mathlib formal power series operation.",
+      "hypotheses": "The literal denominator has constant coefficient one over the rationals, which makes it a unit in the formal-series ring.",
+      "nonvacuity": "The denominator has an explicitly invertible constant coefficient, which lets the exact rational expression be interpreted as a formal series.",
+      "quantifiers": "The denominator coefficients are fixed in every degree, with the finite support ending at degree forty-eight.",
+      "scope_and_credit": "The registered denominator is Barker’s. The separate Weisstein recurrence lists the negatives of its forty-eight positive-degree coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of degree zero on the left is set to zero. Degree one and the literal top-degree polynomial terms are included.",
+      "clause": "series-identity",
+      "conclusion": "The frozen proposition asserts the complete generating-function identity in Barker’s original direction.",
+      "definitions": "The actual labelled count determines the left series. The right series is the exact numerator times the formal inverse of the exact denominator.",
+      "dependencies": "The target combines the graph count, its coefficient function, both literal polynomials and the rational formal-series inverse.",
+      "hypotheses": "The setting fixes three open rows and rational coefficients. The column count takes every positive integer value in the coefficient function.",
+      "nonvacuity": "The exact count and both polynomials are defined independently. A difference in any coefficient would falsify the assertion.",
+      "quantifiers": "The equality of formal power series ranges over every coefficient, including degree zero and every positive width.",
+      "scope_and_credit": "Barker proposed the 2017 identity. The fixed Trureturing theorem proves its full scope and is registered as a prior solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9be669cc2de712d377e4b7f1aecdd3c8ba68b61fa25ffb37e6457fd3c61d678a",
+  "repository": "lean4human/L4H-20261210-095923-A8A8-BarkerA286848ThreeRowGridMinimalDominatingSets",
+  "reviewer_operation": "site-review-4PVB_zK9isfudf0cLhhi_DA1f8lA6XlJuJkdmcrG8kI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence title specifies the counted inclusion-minimal dominating subsets of the open grid with three rows, the offset sets the first coefficient index at one, and the first FORMULA entry supplies the complete rational expression. The clauses cover the grid, closed domination and proper-subset minimality, the labelled count and its indexing, both literal polynomials, and their formal-series identity over the rationals. The next FORMULA entry is separately credited and its recurrence follows at widths of at least forty-nine.",
+  "source_digest": "c7b916ead2af9a2027f1da307d441885e5897e8e51f4e307c9570accb2c5ee77",
+  "target_id": "proposition"
+}
